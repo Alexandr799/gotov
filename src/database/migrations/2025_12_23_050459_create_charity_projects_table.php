@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('name', 255);
             $table->string('slug', 128)->unique();
-            $table->text('short_description');
+            $table->text('short_description'); // до 5000 символов
             $table->enum('status', ['draft', 'active', 'closed'])->default('draft');
-            $table->dateTime('start_date')->nullable();
-            $table->longText('full_description')->nullable();
+            $table->dateTime('start_date');
+            $table->text('full_description')->nullable(); // до 50000 символов
             $table->decimal('total_donations', 15, 2)->default(0)->unsigned();
             $table->integer('sort_order')->default(1000000)->nullable();
             $table->timestamps();
