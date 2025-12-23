@@ -14,6 +14,12 @@ class DonationResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'charity_project_id' => $this->charity_project_id,
+            'amount' => (float) $this->amount,
+            'donation_date' => $this->donation_date?->format('Y-m-d H:i:s'),
+            'comment' => $this->comment,
+        ];
     }
 }

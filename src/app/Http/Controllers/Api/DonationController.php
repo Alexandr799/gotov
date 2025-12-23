@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Facades\DonationService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\DonateRequest;
+use App\Http\Resources\DonationResource;
 use Illuminate\Http\JsonResponse;
 
 class DonationController extends Controller
@@ -25,12 +26,7 @@ class DonationController extends Controller
 
         return response()->json([
             'message' => 'Пожертвование успешно создано',
-            'data' => [
-                'id' => $donation->id,
-                'charity_project_id' => $donation->charity_project_id,
-                'amount' => (float) $donation->amount,
-                'donation_date' => $donation->donation_date->format('Y-m-d H:i:s'),
-            ],
+            'data' => new DonationResource($donation),
         ], 201);
     }
 }
