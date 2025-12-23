@@ -10,8 +10,10 @@ use Illuminate\Http\JsonResponse;
 
 class DonationController extends Controller
 {
+    
     /**
-     * Метод 3: Пожертвовать
+     * Пожертвовать
+     * @return JsonResponse
      */
     public function donate(DonateRequest $request): JsonResponse
     {

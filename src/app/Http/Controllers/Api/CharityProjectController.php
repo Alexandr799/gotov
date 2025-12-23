@@ -8,11 +8,14 @@ use App\Http\Resources\PublicCharityProjectDetailResource;
 use App\Http\Resources\PublicCharityProjectResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Resources\Json\JsonResource;
 
 class CharityProjectController extends Controller
 {
+
     /**
-     * Метод 1: Получение списка проектов благотворительности (публичный API)
+     * Получение списка проектов благотворительности (публичный API)
+     * @return AnonymousResourceCollection
      */
     public function index(): AnonymousResourceCollection
     {
@@ -30,10 +33,12 @@ class CharityProjectController extends Controller
         return PublicCharityProjectResource::collection($projects);
     }
 
+
     /**
-     * Метод 2: Получение одного проекта благотворительности по SLUG (публичный API)
+     * Получение одного проекта благотворительности по SLUG (публичный API)
+     * @return JsonResource|JsonResponse
      */
-    public function show(string $slug): JsonResponse
+    public function show(string $slug): JsonResource|JsonResponse
     {
         $project = CharityProjectService::getBySlug($slug);
 
@@ -50,8 +55,6 @@ class CharityProjectController extends Controller
             ], 404);
         }
 
-        return response()->json([
-            'data' => new PublicCharityProjectDetailResource($project),
-        ]);
+        return new PublicCharityProjectDetailResource($project);
     }
 }
