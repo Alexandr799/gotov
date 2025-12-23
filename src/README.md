@@ -7,6 +7,17 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Тестирование
+
+Для запуска тестов используйте стандартный подход Laravel с PHPUnit. Подробная документация находится в файле [TESTING.md](../TESTING.md).
+
+**Быстрый старт:**
+```bash
+docker-compose exec php php artisan test
+```
+
+Используем Feature-тесты Laravel (через TestCase, $this->getJson(...), RefreshDatabase и т.д.) — это стандартный подход для тестирования API.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
